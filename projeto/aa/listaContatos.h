@@ -1,7 +1,3 @@
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#define LISTALIGADA_H
 typedef struct cliente{
     int codigo;
     char nome[50];
@@ -10,23 +6,23 @@ typedef struct cliente{
     char empresa[50];
     char email[50];
     char departamento[20];
-} Cliente;
+} CLIENTE;
 
-typedef struct elemento*Lista;  
+typedef struct elemento* Lista;
 
-Lista*criaLista();
+Lista* criaLista();
 
 
 void abortaPrograma();
 void apagaLista(Lista *li);
 int tamanhoLista(Lista *li);
-#endif
-
-
-
-
-
-
-
-
-
+void imprimeLista(Lista *li);
+int listaVazia(Lista *li);
+int insereOrdenado(Lista *li, CLIENTE cl);
+int removeOrdenado(Lista *li, int codigo);
+int consultaConteudo(Lista *li, int codigo, CLIENTE *cl);
+int consultaNome(Lista *li, char nome[]);
+int editaCliente(Lista *li, CLIENTE cl);
+CLIENTE coletaDados(int codigo);
+int carregaArquivo(Lista *li, char nomeArquivo[]);
+int salvaArquivo(Lista *li, char nomeArquivo[]);
