@@ -1,0 +1,7 @@
+- Insere Ordenado - Lista sequencial Dinamica - 24
+- Remove Ordenado - Lista sequencial Dinamica - 33
+- Consulta Conteudo - Lista sequencial Dinamica - 37
+- Para Minusculo, Exibe Cliente, Consulta Nome - Lista sequencial Dinamica 37 (adaptada) 
+- Edita Cliente - Lista sequencial Dinamica 37 (adaptada) 
+- Coleta Dados - Não existe nos slides
+- Lista vazia - Lista Sequencial Dinamica 18 
