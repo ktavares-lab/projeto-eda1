@@ -1,6 +1,5 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <locale.h>
 #include "ListaContatos.h"
 void exibeCliente();
 int main(){
@@ -19,7 +18,7 @@ int main(){
 
     do{
         system("cls");
-        printf("=== LISTA DE CONTATOS ===\n\n");
+        printf("LISTA DE CONTATOS\n");
         printf("1 - Inserir novo contato\n");
         printf("2 - Listar todos os contatos\n");
         printf("3 - Buscar contato por codigo\n");
@@ -27,14 +26,14 @@ int main(){
         printf("5 - Editar contato\n");
         printf("6 - Remover contato\n");
         printf("0 - Salvar e sair\n");
-        printf("\nEscolha uma opcao: ");
+        printf("Escolha uma opcao: ");
         scanf("%d", &opcao);
 
         switch(opcao){
             case 1:
                 system("cls");
-                printf("=== INSERIR CONTATO ===\n");
-                printf("\nDigite o codigo: ");
+                printf("INSERIR CONTATO\n");
+                printf("Digite o codigo: ");
                 scanf("%d", &codigo);
 
                 if(consultaConteudo(li, codigo, &cl)){
@@ -54,7 +53,7 @@ int main(){
 
             case 2:
                 system("cls");
-                printf("=== LISTA DE CONTATOS ===\n");
+                printf("LISTA DE CONTATOS\n");
                 if(listaVazia(li)){
                     printf("\nNenhum contato cadastrado.\n");
                 }else{
@@ -67,7 +66,7 @@ int main(){
 
             case 3:
                 system("cls");
-                printf("=== BUSCAR POR CODIGO ===\n");
+                printf("BUSCAR POR CODIGO\n");
                 if(listaVazia(li)){
                     printf("\nA lista esta vazia!\n");
                 }else{
@@ -87,7 +86,7 @@ int main(){
 
             case 4:
                 system("cls");
-                printf("=== BUSCAR POR NOME ===\n");
+                printf("BUSCAR POR NOME\n");
                 if(listaVazia(li)){
                     printf("\nA lista esta vazia!\n");
                 }else{
@@ -105,7 +104,7 @@ int main(){
 
             case 5:
                 system("cls");
-                printf("=== EDITAR CONTATO ===\n");
+                printf("EDITAR CONTATO\n");
                 if(listaVazia(li)){
                     printf("\nA lista esta vazia!\n");
                 }else{
@@ -139,7 +138,7 @@ int main(){
 
             case 6:
                 system("cls");
-                printf("=== REMOVER CONTATO ===\n");
+                printf("REMOVER CONTATO\n");
                 if(listaVazia(li)){
                     printf("\nA lista esta vazia!\n");
                 }else{
