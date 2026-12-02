@@ -19,6 +19,7 @@ Lista*criaLista()
 {
     Lista *li;
     li = (Lista*)malloc(sizeof(Lista));
+    // verifica se a alocação foi bem sucedida
     if(li != NULL)
     {
         *li = NULL;
@@ -38,12 +39,14 @@ void apagaLista(Lista *li)
     if(li != NULL)
     {
         ELEM *no;
+        // percorre um elemento de cada vez e pra cada um exclui da lista 
         while((*li) != NULL)
         {
             no = *li;
             *li = (*li)->prox;
             free(no);
         }
+        // exclui a lista da memória
         free(li);
     }
 }
@@ -56,6 +59,7 @@ int tamanhoLista(Lista *li)
     }
     int acum = 0;
     ELEM *no = *li;
+    // percorre um elemento de cada vez e pra cada um incrementa o contador 
     while(no != NULL)
     {
         acum++;
@@ -86,6 +90,7 @@ void imprimeLista(Lista *li)
     }
 
     ELEM *no = *li;
+    //percorre cada elemento e para cada um chama a função exibeCliente passando o atributo dados (Cliente), que imprime os seus campos. 
     while(no != NULL)
     {
         exibeCliente(no->dados);
@@ -98,7 +103,7 @@ int listaVazia(Lista *li)
     {
         abortaPrograma();
     }
-
+    // se o primeiro elemento ao qual a lista aponta for nulo, a lista está vazia.
     if(*li == NULL)
     {
         return 1;
@@ -115,15 +120,17 @@ int insereOrdenado(Lista *li, CLIENTE cl)
     {
         abortaPrograma();
     }
-
+    
+    // aloca um elemento na memória chamado no
     ELEM *no = (ELEM*) malloc(sizeof(ELEM));
     if(no == NULL)
     {
         return 0;
     }
-
+    // atribui à struct dados desse elemento ao cliente recebido 
     no->dados = cl;
 
+    // se a lista estiver vazia, nós atribuimos o prox do nó atual para o valor que o inicio da lista aponta (null) e atribuimos o prox da lista para o nó atual
     if(listaVazia(li))
     {
         no->prox = (*li);
@@ -132,8 +139,9 @@ int insereOrdenado(Lista *li, CLIENTE cl)
     }
     else
     {
+        // se a lista nao estiver vazia, criamos dois ponteiros (anterior e atual) para percorre-la e inserir o no bem na intersecção delas
         ELEM *ant, *atual = *li;
-
+        // enquanto o atual nao for nulo e o codigo dele for menor que o código do cliente, continuamos percorrendo
         while(atual != NULL && atual->dados.codigo < cl.codigo)
         {
             ant = atual;
@@ -141,18 +149,22 @@ int insereOrdenado(Lista *li, CLIENTE cl)
         }
 
 
+
+        // se o codigo do cliente ja estiver na lista, excluimos o registro no e encerramos.
         if(atual != NULL && atual->dados.codigo == cl.codigo)
         {
             free(no);
             return 0;
         }
-
+        // se o elemento atual for o primeiro elemento da lista, atribuimos o prox do no para o antigo primeiro elemento e fazemos o inicio da lista apontar para o no
         if(atual == *li)
         {
             no->prox = (*li);
             *li = no;
         }
-        else
+        // se nenhuma das condições acima ocorrerem (o codigo nao existe na lista e a inserção não é no inicio), o no vai ser inserido entre o anterior e o antigo atual, entao atribuimos o 
+        // prox do no atual ao prox do no anterior e o prox do no anterior para o no atual
+    else
         {
 
             no->prox = ant->prox;
@@ -176,29 +188,31 @@ int removeOrdenado(Lista *li, int codigo)
 
     ELEM *ant, *no = *li;
 
-
+    //percorremos esse while ate achar o codigo 
     while(no != NULL && no->dados.codigo != codigo)
     {
         ant = no;
         no = no->prox;
     }
 
-
+    //se o codigo nao existir na lista, encerramos a função
     if(no == NULL)
     {
         return 0;
     }
 
-
+    // se o no a ser removido for o primeiro, fazemos a lista apontar para o elemento em que ele apontava (antigo 2 elemento) 
     if(no == *li)
     {
         *li = no->prox;
     }
+    // se nenhuma das condições forem atendidas, vai ser uma remoção no meio/final, entao fazemos o prox do nó anterior apontar para o prox do no atual (que sera removido) 
     else
     {
         ant->prox = no->prox;
     }
 
+    //pegamos seu codigo para retornar e excluimos da lista
     codRemovido = no->dados.codigo;
     free(no);
 
@@ -214,18 +228,20 @@ int consultaConteudo(Lista *li, int codigo, CLIENTE *cl)
     }
 
     ELEM *no = *li;
-
+    
+    //percorremos ate encontrar o no que possui o mesmo codigo
     while(no != NULL && no->dados.codigo != codigo)
     {
         no = no->prox;
     }
-
+    //se o codigo nao existir, encerramos a função
     if(no == NULL)
     {
         return 0;
     }
     else
     {
+        //atribuimos à estrutura cliente o conteudo do no e retornamos 1 (true) 
         *cl = no->dados;
         return 1;
     }
@@ -249,19 +265,20 @@ int consultaNome(Lista *li, char nome[])
     {
         abortaPrograma();
     }
-
+    
     ELEM *no = *li;
     int encontrou = 0;
     char nomeBusca[50], nomeAtual[50];
-
+    
     strcpy(nomeBusca, nome);
     strlwr(nomeBusca);
-
+    
     while(no != NULL)
     {
         strcpy(nomeAtual, no->dados.nome);
         strlwr(nomeAtual);
 
+        // caso tenha correspondencia parcial, exibimos o cliente e atribuimos 1 ao retorno, para que o programa continue procurando outras correspondencias e só ao final retornar true
         if(strstr(nomeAtual, nomeBusca) != NULL)
         {
             exibeCliente(no->dados);
@@ -287,16 +304,17 @@ int editaCliente(Lista *li, CLIENTE cl)
 
     ELEM *no = *li;
 
-
+    //percorre ate encontrar o no com o mesmo código identificador
     while (no != NULL && no->dados.codigo != cl.codigo)
     {
         no = no->prox;
     }
-
+    //se nao encontrou, encerra a função
     if (no == NULL)
     {
         return 0;
     }
+    //caso encontre, atribui ao atributo dados do no a struct cliente recebida via parametro
     else
     {
 
@@ -332,13 +350,15 @@ CLIENTE coletaDados()
 }
 
 
-// Função responsável por carregar os registros do arquivo binário para a lista dinâmica
+
 int carregaArquivo(Lista *li, char nomeArquivo[]) {
     if (li == NULL) {
         abortaPrograma();
     }
 
+    //abre o arquivo em modo rb para ler binarios 
     FILE *f = fopen(nomeArquivo, "rb");
+    //se houve algum erro na abertura, encerra a função.
     if (f == NULL) {
         return 0;
     }
@@ -346,7 +366,7 @@ int carregaArquivo(Lista *li, char nomeArquivo[]) {
     CLIENTE c;
     int total_lido;
 
-
+    //enquanto retornar 1, significa que o arquivo leu com sucesso.
     while ((total_lido = fread(&c, sizeof(CLIENTE), 1, f)) == 1) {
         insereOrdenado(li, c);
     }
@@ -357,13 +377,14 @@ int carregaArquivo(Lista *li, char nomeArquivo[]) {
     return 1;
 }
 
-// Função responsável por salvar todos os contatos da lista dinâmica em um arquivo binário
+
 int salvaArquivo(Lista *li, char nomeArquivo[]) {
     if (li == NULL) {
         abortaPrograma();
     }
 
     FILE *f;
+    //abre em modo de escrita binário
     f = fopen(nomeArquivo, "wb");
     if (f == NULL) {
         printf("Erro na abertura!\n");
@@ -376,7 +397,9 @@ int salvaArquivo(Lista *li, char nomeArquivo[]) {
     int total_gravado;
 
 
+    
     while (no != NULL) {
+        //retorna 1 em caso de gravacao bem sucedida
         total_gravado = fwrite(&(no->dados), sizeof(CLIENTE), 1, f);
         if (total_gravado != 1) {
             printf("Erro na escrita do arquivo\n");
