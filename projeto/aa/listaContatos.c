@@ -1,34 +1,45 @@
-#include <stdio.h>
-#include <stlib.h>
-#include "ListaContatos.h"
 
-struct elemento{
+#include <stdio.h>
+#include <stdlib.h>
+#include "ListaContatos.h"
+#include <string.h>
+#include <ctype.h>
+struct elemento
+{
     CLIENTE dados;
-    
+
     struct elemento *prox;
-}
+};
 
 typedef struct elemento ELEM;
+char *strlwr(char *str);
 
-Lista*criaLista(){
-    Lista *li; 
+
+Lista*criaLista()
+{
+    Lista *li;
     li = (Lista*)malloc(sizeof(Lista));
-    if(li != NULL){
+    if(li != NULL)
+    {
         *li = NULL;
     }
     return li;
 }
 
-void abortaPrograma(){
+void abortaPrograma()
+{
     printf("ERRO! Lista nao foi alocada, ");
-    printf("progama sera encerrado...\n\n\n");
+    printf("programa sera encerrado...\n\n\n");
     system("pause");
     exit(1);
 }
-void apagaLista(Lista *li){
-    if(li != NULL){
+void apagaLista(Lista *li)
+{
+    if(li != NULL)
+    {
         ELEM *no;
-        while((*li) != NULL){
+        while((*li) != NULL)
+        {
             no = *li;
             *li = (*li)->prox;
             free(no);
@@ -37,68 +48,113 @@ void apagaLista(Lista *li){
     }
 }
 
-int tamanhoLista(Lista *li){
-    if(li == NULL){
-        abortaPrograma;
+int tamanhoLista(Lista *li)
+{
+    if(li == NULL)
+    {
+        abortaPrograma();
     }
     int acum = 0;
     ELEM *no = *li;
-    while(no != NULL){
+    while(no != NULL)
+    {
         acum++;
         no = no->prox;
     }
     return acum;
 }
-int listaVazia(Lista *li){
-    if(li == NULL){
+char *strlwr(char *str)
+{
+    while(*str)
+    {
+        *str = tolower(*str);
+        str++;
+    }
+    return str;
+}
+void imprimeLista(Lista *li)
+{
+    if(li == NULL)
+    {
         abortaPrograma();
     }
 
-    if(*li == NULL){
+    if(listaVazia(li))
+    {
+        printf("\nNenhum contato cadastrado.\n");
+        return;
+    }
+
+    ELEM *no = *li;
+    while(no != NULL)
+    {
+        exibeCliente(no->dados);
+        no = no->prox;
+    }
+}
+int listaVazia(Lista *li)
+{
+    if(li == NULL)
+    {
+        abortaPrograma();
+    }
+
+    if(*li == NULL)
+    {
         return 1;
     }
-        return 0;
+    return 0;
 }
 
 
 
 
-int insereOrdenado(Lista *li, CLIENTE cl){
-    if(li == NULL){
+int insereOrdenado(Lista *li, CLIENTE cl)
+{
+    if(li == NULL)
+    {
         abortaPrograma();
     }
 
     ELEM *no = (ELEM*) malloc(sizeof(ELEM));
-    if(no == NULL){
+    if(no == NULL)
+    {
         return 0;
     }
 
     no->dados = cl;
 
-    if(listaVazia(li)){ // insere no inicio
+    if(listaVazia(li))
+    {
         no->prox = (*li);
         *li = no;
         return cl.codigo;
-    }else{
+    }
+    else
+    {
         ELEM *ant, *atual = *li;
 
-        while(atual != NULL && atual->dados.codigo < cl.codigo){
-            ant = atual; // posiciona entre os nos
+        while(atual != NULL && atual->dados.codigo < cl.codigo)
+        {
+            ant = atual;
             atual = atual->prox;
         }
 
-        // impede a insercao de codigos repetidos
-        if(atual != NULL && atual->dados.codigo == cl.codigo){
+
+        if(atual != NULL && atual->dados.codigo == cl.codigo)
+        {
             free(no);
             return 0;
         }
 
-        // insere se estiver na primeira posicao
-        if(atual == *li){
+        if(atual == *li)
+        {
             no->prox = (*li);
             *li = no;
-        }else{
-            // insere em qualquer outra posicao
+        }
+        else
+        {
+
             no->prox = ant->prox;
             ant->prox = no;
         }
@@ -108,113 +164,75 @@ int insereOrdenado(Lista *li, CLIENTE cl){
 }
 
 
-int removeOrdenado(Lista *li, int codigo){
+int removeOrdenado(Lista *li, int codigo)
+{
     int codRemovido;
 
-    // Verifica se a lista foi alocada
-    if(li == NULL){
+
+    if(li == NULL)
+    {
         abortaPrograma();
     }
 
     ELEM *ant, *no = *li;
 
-    // Percorre a lista ate encontrar o codigo ou chegar ao fim
-    while(no != NULL && no->dados.codigo != codigo){
+
+    while(no != NULL && no->dados.codigo != codigo)
+    {
         ant = no;
         no = no->prox;
     }
 
-    // Se no == NULL, a lista esta vazia ou o codigo nao existe
-    if(no == NULL){
+
+    if(no == NULL)
+    {
         return 0;
     }
 
-    // Remove o primeiro elemento ou ajusta o ponteiro do anterior
-    if(no == *li){
+
+    if(no == *li)
+    {
         *li = no->prox;
-    }else{
+    }
+    else
+    {
         ant->prox = no->prox;
     }
 
     codRemovido = no->dados.codigo;
-    free(no); // Libera a memoria do no removido
+    free(no);
 
     return codRemovido;
 }
 
 
-int consultaConteudo(Lista *li, int codigo, CLIENTE *cl){
-    if(li == NULL){
+int consultaConteudo(Lista *li, int codigo, CLIENTE *cl)
+{
+    if(li == NULL)
+    {
         abortaPrograma();
     }
 
     ELEM *no = *li;
 
-    while(no != NULL && no->dados.codigo != codigo){
+    while(no != NULL && no->dados.codigo != codigo)
+    {
         no = no->prox;
     }
 
-    if(no == NULL){
+    if(no == NULL)
+    {
         return 0;
-    }else{
+    }
+    else
+    {
         *cl = no->dados;
         return 1;
     }
 }
 
-
-
-
-// Converte uma string para minusculas em um buffer auxiliar
-void paraMinusculo(char destino[], const char origem[]){
-    int i = 0;
-    while(origem[i] != '\0'){
-        destino[i] = tolower((unsigned char)origem[i]);
-        i++;
-    }
-    destino[i] = '\0';
-}
-
-// Exibe os dados de um unico cliente (reutilizada nos relatorios, edicao e remocao)
-void exibeCliente(CLIENTE cl){
-    printf("\nCodigo: %d", cl.codigo);
-    printf("\nNome: %s", cl.nome);
-    printf("\nEmpresa: %s", cl.empresa);
-    printf("\nDepartamento: %s", cl.departamento);
-    printf("\nTelefone fixo: %s", cl.tel_fixo);
-    printf("\nTelefone celular: %s", cl.tel_cel);
-    printf("\nE-mail: %s\n", cl.email);
-}
-
-// Busca e exibe todos os clientes com o nome informado (ignorando maiusculas/minusculas)
-int consultaNome(Lista *li, char nome[]){
-    if(li == NULL){
-        abortaPrograma();
-    }
-
-    ELEM *no = *li;
-    int encontrou = 0;
-    char nomeBusca[100], nomeAtual[100]; // ajuste o tamanho para o mesmo do struct CLIENTE
-
-    paraMinusculo(nomeBusca, nome);
-
-    while(no != NULL){
-        paraMinusculo(nomeAtual, no->dados.nome);
-
-        // Use strstr(nomeAtual, nomeBusca) != NULL se quiser busca parcial
-        if(strcmp(nomeAtual, nomeBusca) == 0){
-            exibeCliente(no->dados);
-            encontrou = 1;
-        }
-        no = no->prox;
-    }
-
-    return encontrou;
-}
-
-
-// Exibe os dados de um unico cliente (reutilizada nos relatorios, edicao e remocao)
-void exibeCliente(CLIENTE cl){
+void exibeCliente(CLIENTE cl)
+{
     printf("\nCodigo: %d", cl.codigo);
     printf("\nNome: %s", cl.nome);
     printf("\nEmpresa: %s", cl.empresa);
@@ -225,26 +243,27 @@ void exibeCliente(CLIENTE cl){
 }
 
 
-
-
-
-// Busca e exibe todos os clientes com o nome informado (ignorando maiusculas/minusculas)
-int consultaNome(Lista *li, char nome[]){
-    if(li == NULL){
+int consultaNome(Lista *li, char nome[])
+{
+    if(li == NULL)
+    {
         abortaPrograma();
     }
 
     ELEM *no = *li;
     int encontrou = 0;
-    char nomeBusca[100], nomeAtual[100]; // ajuste o tamanho para o mesmo do struct CLIENTE
+    char nomeBusca[50], nomeAtual[50];
 
-    paraMinusculo(nomeBusca, nome);
+    strcpy(nomeBusca, nome);
+    strlwr(nomeBusca);
 
-    while(no != NULL){
-        paraMinusculo(nomeAtual, no->dados.nome);
+    while(no != NULL)
+    {
+        strcpy(nomeAtual, no->dados.nome);
+        strlwr(nomeAtual);
 
-        // Use strstr(nomeAtual, nomeBusca) != NULL se quiser busca parcial
-        if(strcmp(nomeAtual, nomeBusca) == 0){
+        if(strstr(nomeAtual, nomeBusca) != NULL)
+        {
             exibeCliente(no->dados);
             encontrou = 1;
         }
@@ -257,38 +276,39 @@ int consultaNome(Lista *li, char nome[]){
 
 
 
-int editaCliente(Lista *li, CLIENTE cl) {
-    // Verifica se a lista foi devidamente alocada na memoria
-    if (li == NULL) {
+
+int editaCliente(Lista *li, CLIENTE cl)
+{
+
+    if (li == NULL)
+    {
         abortaPrograma();
     }
 
-    // Ponteiro auxiliar recebe o inicio da lista para nao perder a referencia
     ELEM *no = *li;
 
-    // Percorre a lista enquanto nao chegar ao fim e nao encontrar o codigo
-    while (no != NULL && no->dados.codigo != cl.codigo) {
+
+    while (no != NULL && no->dados.codigo != cl.codigo)
+    {
         no = no->prox;
     }
 
-    // Se no == NULL, a lista estava vazia ou o cliente nao existe
-    if (no == NULL) {
+    if (no == NULL)
+    {
         return 0;
-    } else {
-        // Sobrescreve os dados antigos do no com a struct atualizada
+    }
+    else
+    {
+
         no->dados = cl;
         return 1;
     }
 }
 
 
-
-
-
-CLIENTE coletaDados(int codigo){
+CLIENTE coletaDados()
+{
     CLIENTE cl;
-
-    cl.codigo = codigo;
 
     printf("\nDigite o nome: ");
     scanf(" %49[^\n]", cl.nome);
@@ -309,4 +329,65 @@ CLIENTE coletaDados(int codigo){
     scanf(" %19[^\n]", cl.departamento);
 
     return cl;
+}
+
+
+// Função responsável por carregar os registros do arquivo binário para a lista dinâmica
+int carregaArquivo(Lista *li, char nomeArquivo[]) {
+    if (li == NULL) {
+        abortaPrograma();
+    }
+
+    FILE *f = fopen(nomeArquivo, "rb");
+    if (f == NULL) {
+        return 0;
+    }
+
+    CLIENTE c;
+    int total_lido;
+
+
+    while ((total_lido = fread(&c, sizeof(CLIENTE), 1, f)) == 1) {
+        insereOrdenado(li, c);
+    }
+
+
+    fclose(f);
+
+    return 1;
+}
+
+// Função responsável por salvar todos os contatos da lista dinâmica em um arquivo binário
+int salvaArquivo(Lista *li, char nomeArquivo[]) {
+    if (li == NULL) {
+        abortaPrograma();
+    }
+
+    FILE *f;
+    f = fopen(nomeArquivo, "wb");
+    if (f == NULL) {
+        printf("Erro na abertura!\n");
+        system("pause");
+        exit(1);
+    }
+
+
+    ELEM *no = *li;
+    int total_gravado;
+
+
+    while (no != NULL) {
+        total_gravado = fwrite(&(no->dados), sizeof(CLIENTE), 1, f);
+        if (total_gravado != 1) {
+            printf("Erro na escrita do arquivo\n");
+            system("pause");
+            exit(1);
+        }
+        no = no->prox;
+    }
+
+
+    fclose(f);
+
+    return 1;
 }
