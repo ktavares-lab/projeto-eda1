@@ -15,7 +15,8 @@ int main()
     int opcao, codigo, x;
     char nome[50], conf;
     CLIENTE cl;
-
+    
+    //tenta carregar contatos salvos no arquivo 
     carregaArquivo(li, "contatos.bin");
 
     do
@@ -30,8 +31,11 @@ int main()
         printf("6 - Remover contato\n");
         printf("0 - Salvar e sair\n");
         printf("Escolha uma opcao: ");
+        
+        //valida se usuario digita algo que não seja numero
         if(scanf("%d", &opcao) != 1)
         {
+            //limpamos buffer do teclado para nao ter loop 
             while(getchar() != '\n');
             opcao = -1;
         }
@@ -62,6 +66,7 @@ int main()
                 }
             }
             printf("\n");
+            //pausa e espera o usuario digitar algo
             system("pause");
             break;
 
@@ -92,7 +97,7 @@ int main()
             {
                 printf("\nDigite o codigo do contato: ");
                 scanf("%d", &codigo);
-
+                //busca contato pelo codigo, caso true, preenche o cl internamente atrvés de ponteiro
                 x = consultaConteudo(li, codigo, &cl);
                 if(x)
                 {
@@ -117,8 +122,9 @@ int main()
             else
             {
                 printf("\nDigite o nome do contato: ");
+                //le ate 49 caracteres com espaços
                 scanf(" %49[^\n]", nome);
-
+                //exibe os contatos que correspondem (pelo menos de forma parcial) ao nome
                 x = consultaNome(li, nome);
                 if(!x)
                 {
@@ -140,12 +146,14 @@ int main()
             {
                 printf("\nDigite o codigo do contato que deseja editar: ");
                 scanf("%d", &codigo);
-
+                
+                //verificamos se o contato ja existe antes
                 if(consultaConteudo(li, codigo, &cl))
                 {
                     printf("\nDados atuais:\n");
                     exibeCliente(cl);
                     printf("\nDeseja realmente editar este contato? (s/n): ");
+                    //espaco antes do %c para ignorar quebras de linhas
                     scanf(" %c", &conf);
 
                     if(conf == 's' || conf == 'S')
@@ -187,7 +195,8 @@ int main()
             {
                 printf("\nDigite o codigo do contato que deseja remover: ");
                 scanf("%d", &codigo);
-
+                
+                //verificar se o código existe
                 if(consultaConteudo(li, codigo, &cl))
                 {
                     printf("\nContato encontrado:\n");
@@ -223,6 +232,7 @@ int main()
             break;
 
         case 0:
+            //salva todos os contatos da lista em arquivo binário
             x = salvaArquivo(li, "contatos.bin");
 
             if(x)
@@ -247,6 +257,7 @@ int main()
     }
     while(opcao != 0);
     printf("\nEncerrando o programa...\n");
+    //por fim, liberamos toda a memória que foi alocada pra lista dinamica
     apagaLista(li);
     return 0;
 }
