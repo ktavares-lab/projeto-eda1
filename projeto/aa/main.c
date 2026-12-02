@@ -1,12 +1,14 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "ListaContatos.h"
-void exibeCliente();
-int main(){
-    
+
+int main()
+{
+
 
     Lista *li = criaLista();
-    if(li == NULL){
+    if(li == NULL)
+    {
         abortaPrograma();
     }
 
@@ -16,7 +18,8 @@ int main(){
 
     carregaArquivo(li, "contatos.bin");
 
-    do{
+    do
+    {
         system("cls");
         printf("LISTA DE CONTATOS\n");
         printf("1 - Inserir novo contato\n");
@@ -27,180 +30,225 @@ int main(){
         printf("6 - Remover contato\n");
         printf("0 - Salvar e sair\n");
         printf("Escolha uma opcao: ");
-        scanf("%d", &opcao);
+        if(scanf("%d", &opcao) != 1)
+        {
+            while(getchar() != '\n');
+            opcao = -1;
+        }
+        switch(opcao)
+        {
+        case 1:
+            system("cls");
+            printf("INSERIR CONTATO\n");
+            printf("Digite o codigo: ");
+            scanf("%d", &codigo);
 
-        switch(opcao){
-            case 1:
-                system("cls");
-                printf("INSERIR CONTATO\n");
-                printf("Digite o codigo: ");
+            if(consultaConteudo(li, codigo, &cl))
+            {
+                printf("\nErro: ja existe um contato com esse codigo!\n");
+            }
+            else
+            {
+                cl = coletaDados();
+                cl.codigo = codigo;
+                x = insereOrdenado(li, cl);
+                if(x)
+                {
+                    printf("\nContato %d inserido com sucesso!\n", x);
+                }
+                else
+                {
+                    printf("\nErro ao inserir contato!\n");
+                }
+            }
+            printf("\n");
+            system("pause");
+            break;
+
+        case 2:
+            system("cls");
+            printf("LISTA DE CONTATOS\n");
+            if(listaVazia(li))
+            {
+                printf("\nNenhum contato cadastrado.\n");
+            }
+            else
+            {
+                imprimeLista(li);
+                printf("\nTotal de contatos: %d\n", tamanhoLista(li));
+            }
+            printf("\n");
+            system("pause");
+            break;
+
+        case 3:
+            system("cls");
+            printf("BUSCAR POR CODIGO\n");
+            if(listaVazia(li))
+            {
+                printf("\nA lista esta vazia!\n");
+            }
+            else
+            {
+                printf("\nDigite o codigo do contato: ");
                 scanf("%d", &codigo);
 
-                if(consultaConteudo(li, codigo, &cl)){
-                    printf("\nErro: ja existe um contato com esse codigo!\n");
-                }else{
-                    cl = coletaDados(codigo);
-                    x = insereOrdenado(li, cl);
-                    if(x){
-                        printf("\nContato %d inserido com sucesso!\n", x);
-                    }else{
-                        printf("\nErro ao inserir contato!\n");
-                    }
+                x = consultaConteudo(li, codigo, &cl);
+                if(x)
+                {
+                    exibeCliente(cl);
                 }
-                printf("\n");
-                system("pause");
-                break;
-
-            case 2:
-                system("cls");
-                printf("LISTA DE CONTATOS\n");
-                if(listaVazia(li)){
-                    printf("\nNenhum contato cadastrado.\n");
-                }else{
-                    imprimeLista(li);
-                    printf("\nTotal de contatos: %d\n", tamanhoLista(li));
+                else
+                {
+                    printf("\nContato nao encontrado!\n");
                 }
-                printf("\n");
-                system("pause");
-                break;
+            }
+            printf("\n");
+            system("pause");
+            break;
 
-            case 3:
-                system("cls");
-                printf("BUSCAR POR CODIGO\n");
-                if(listaVazia(li)){
-                    printf("\nA lista esta vazia!\n");
-                }else{
-                    printf("\nDigite o codigo do contato: ");
-                    scanf("%d", &codigo);
+        case 4:
+            system("cls");
+            printf("BUSCAR POR NOME\n");
+            if(listaVazia(li))
+            {
+                printf("\nA lista esta vazia!\n");
+            }
+            else
+            {
+                printf("\nDigite o nome do contato: ");
+                scanf(" %49[^\n]", nome);
 
-                    x = consultaConteudo(li, codigo, &cl);
-                    if(x){
-                      exibeCliente(cl);
-                    }else{
-                        printf("\nContato nao encontrado!\n");
-                    }
+                x = consultaNome(li, nome);
+                if(!x)
+                {
+                    printf("\nNenhum contato encontrado com esse nome.\n");
                 }
-                printf("\n");
-                system("pause");
-                break;
+            }
+            printf("\n");
+            system("pause");
+            break;
 
-            case 4:
-                system("cls");
-                printf("BUSCAR POR NOME\n");
-                if(listaVazia(li)){
-                    printf("\nA lista esta vazia!\n");
-                }else{
-                    printf("\nDigite o nome do contato: ");
-                    scanf(" %49[^\n]", nome);
+        case 5:
+            system("cls");
+            printf("EDITAR CONTATO\n");
+            if(listaVazia(li))
+            {
+                printf("\nA lista esta vazia!\n");
+            }
+            else
+            {
+                printf("\nDigite o codigo do contato que deseja editar: ");
+                scanf("%d", &codigo);
 
-                    x = consultaNome(li, nome);
-                    if(!x){
-                        printf("\nNenhum contato encontrado com esse nome.\n");
-                    }
-                }
-                printf("\n");
-                system("pause");
-                break;
+                if(consultaConteudo(li, codigo, &cl))
+                {
+                    printf("\nDados atuais:\n");
+                    exibeCliente(cl);
+                    printf("\nDeseja realmente editar este contato? (s/n): ");
+                    scanf(" %c", &conf);
 
-            case 5:
-                system("cls");
-                printf("EDITAR CONTATO\n");
-                if(listaVazia(li)){
-                    printf("\nA lista esta vazia!\n");
-                }else{
-                    printf("\nDigite o codigo do contato que deseja editar: ");
-                    scanf("%d", &codigo);
-
-                    if(consultaConteudo(li, codigo, &cl)){
-                        printf("\nDados atuais:\n");
-                        exibeCliente(cl);
-                        printf("\nDeseja realmente editar este contato? (s/n): ");
-                        scanf(" %c", &conf);
-
-                        if(conf == 's' || conf == 'S'){
-                            cl = coletaDados(codigo);
-                            x = editaCliente(li, cl);
-                            if(x){
-                                printf("\nContato editado com sucesso!\n");
-                            }else{
-                                printf("\nErro ao editar contato!\n");
-                            }
-                        }else{
-                            printf("\nEdicao cancelada.\n");
+                    if(conf == 's' || conf == 'S')
+                    {
+                        cl = coletaDados();
+                        cl.codigo = codigo;
+                        x = editaCliente(li, cl);
+                        if(x)
+                        {
+                            printf("\nContato editado com sucesso!\n");
                         }
-                    }else{
-                        printf("\nContato nao encontrado!\n");
-                    }
-                }
-                printf("\n");
-                system("pause");
-                break;
-
-            case 6:
-                system("cls");
-                printf("REMOVER CONTATO\n");
-                if(listaVazia(li)){
-                    printf("\nA lista esta vazia!\n");
-                }else{
-                    printf("\nDigite o codigo do contato que deseja remover: ");
-                    scanf("%d", &codigo);
-
-                    if(consultaConteudo(li, codigo, &cl)){
-                        printf("\nContato encontrado:\n");
-                        exibeCliente(cl);
-
-                        printf("\nTem certeza que deseja remover? (s/n): ");
-                        scanf(" %c", &conf);
-
-                        if(conf == 's' || conf == 'S'){
-                            x = removeOrdenado(li, codigo);
-                            if(x){
-                                printf("\nContato %d removido com sucesso!\n", x);
-                            }else{
-                                printf("\nErro ao remover contato!\n");
-                            }
-                        }else{
-                            printf("\nRemocao cancelada.\n");
+                        else
+                        {
+                            printf("\nErro ao editar contato!\n");
                         }
-                    }else{
-                        printf("\nContato nao encontrado!\n");
+                    }
+                    else
+                    {
+                        printf("\nEdicao cancelada.\n");
                     }
                 }
+                else
+                {
+                    printf("\nContato nao encontrado!\n");
+                }
+            }
+            printf("\n");
+            system("pause");
+            break;
+
+        case 6:
+            system("cls");
+            printf("REMOVER CONTATO\n");
+            if(listaVazia(li))
+            {
+                printf("\nA lista esta vazia!\n");
+            }
+            else
+            {
+                printf("\nDigite o codigo do contato que deseja remover: ");
+                scanf("%d", &codigo);
+
+                if(consultaConteudo(li, codigo, &cl))
+                {
+                    printf("\nContato encontrado:\n");
+                    exibeCliente(cl);
+
+                    printf("\nTem certeza que deseja remover? (s/n): ");
+                    scanf(" %c", &conf);
+
+                    if(conf == 's' || conf == 'S')
+                    {
+                        x = removeOrdenado(li, codigo);
+                        if(x)
+                        {
+                            printf("\nContato %d removido com sucesso!\n", x);
+                        }
+                        else
+                        {
+                            printf("\nErro ao remover contato!\n");
+                        }
+                    }
+                    else
+                    {
+                        printf("\nRemocao cancelada.\n");
+                    }
+                }
+                else
+                {
+                    printf("\nContato nao encontrado!\n");
+                }
+            }
+            printf("\n");
+            system("pause");
+            break;
+
+        case 0:
+            x = salvaArquivo(li, "contatos.bin");
+
+            if(x)
+            {
+                printf("\nDados salvos com sucesso!\n");
+            }
+            else
+            {
+                printf("\nErro ao salvar arquivo!\n");
+                printf("O programa nao sera encerrado.\n");
+                opcao = -1;
                 printf("\n");
                 system("pause");
-                break;
+            }
+            break;
 
-          case 0:
-                    x = salvaArquivo(li, "contatos.bin");
-
-                    if(x){
-                        printf("\nDados salvos com sucesso!\n");
-                    }else{
-                        printf("\nErro ao salvar arquivo!\n");
-                        printf("O programa nao sera encerrado.\n");
-                        opcao = -1;
-                        printf("\n");
-                        system("pause");
-    }
-    break;
-
-            default:
-                printf("\nOpcao invalida!\n\n");
-                system("pause");
-                break;
+        default:
+            printf("\nOpcao invalida!\n\n");
+            system("pause");
+            break;
         }
-    }while(opcao != 0);
-     printf("\nEncerrando o programa...\n");
-     apagaLista(li);
+    }
+    while(opcao != 0);
+    printf("\nEncerrando o programa...\n");
+    apagaLista(li);
     return 0;
 }
 
-void exibeCliente(CLIENTE cl){
-printf("\nCodigo: %d", cl.codigo);
-printf("\nNome: %s", cl.nome);
-printf("\nEmpresa: %s", cl.empresa);
-printf("\nDepartamento: %s", cl.departamento);
-printf("\nTelefone fixo: %s", cl.tel_fixo);
-printf("\nTelefone celular: %s", cl.tel_cel);
-printf("\nE-mail: %s\n", cl.email);
-}
+
